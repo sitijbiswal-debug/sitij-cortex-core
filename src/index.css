@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #08090b;
+  --color-surface: #0e1014;
+  --color-surface-elevated: #14161b;
+  --color-rose-accent: #c24d83;
+  --color-rose-soft: #d97aa5;
+  --color-ink: #f2f2f4;
+  --color-ink-secondary: #b5b7bf;
+  --color-ink-muted: #8a8d96;
+}
+
+@layer base {
+  html {
+    background-color: #08090b;
+    color: #f2f2f4;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d97aa5;
+    outline-offset: 3px;
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 78%);
+}
+
+.portrait-fade {
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+}
+
+@keyframes subtleRingPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+.animate-ring-subtle {
+  animation: subtleRingPulse 9s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-in-delay {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ring-subtle,
+  .animate-hero-in,
+  .animate-hero-in-delay {
+    animation: none;
+  }
+}
